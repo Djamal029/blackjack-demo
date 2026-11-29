@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="fr" data-theme="minuit">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Black Jack · Démo animée</title>
+<meta name="description" content="Une vente du début à la fin dans le logiciel Black Jack : choix des articles, remise, paiement MTN MoMo et espèces, ticket, enregistrement, puis le tableau de bord du gérant.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0b0c'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-size='20' fill='%23c6f432'%3E%E2%99%A0%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="film.css">
+<script src="theme.js"></script>
+</head>
+<body class="film">
+<header class="top">
+  <a class="logo" href="index.html"><b>Black <i>Jack</i></b><span>Démo animée</span></a>
+  <div class="themes" role="group" aria-label="Thème de couleur" style="margin-left:auto">
+    <button type="button" class="sw" data-set-theme="minuit" aria-label="Thème Minuit" title="Minuit"><i style="--a:#0b0b0c;--b:#ffffff;--c:#c6f432"></i></button>
+    <button type="button" class="sw" data-set-theme="marine" aria-label="Thème Marine" title="Marine"><i style="--a:#14213d;--b:#f4ede0;--c:#ff6b5b"></i></button>
+    <button type="button" class="sw" data-set-theme="foret" aria-label="Thème Forêt" title="Forêt"><i style="--a:#1f3d2b;--b:#e8dcc4;--c:#8b5cf6"></i></button>
+  </div>
+  <a class="btn" href="app.html">Essayer moi-même</a>
+</header>
+
+<main class="film-main">
+  <div class="viewport" id="viewport">
+    <div class="stage" id="stage" aria-hidden="true">
+
+      <!-- fenêtre du logiciel -->
+      <div class="win" id="win">
+        <div class="win-bar"><i></i><i></i><i></i><span id="win-title">Black Jack · Boutique 1, Cocody · Caisse · Awa</span><em class="sync" id="sync">● En ligne</em></div>
+        <div class="win-body">
+          <aside class="side">
+            <b class="side-logo">Black <i>Jack</i></b>
+            <span class="nav on" id="nav-caisse">♠ Caisse</span>
+            <span class="nav">♥ Stock</span>
+            <span class="nav">♦ Fournisseurs</span>
+            <span class="nav" id="nav-dash">♣ Tableau de bord</span>
+            <span class="nav" id="nav-point">Point de caisse</span>
+            <span class="side-user" id="side-user">Awa · vendeuse</span>
+          </aside>
+
+          <!-- écran caisse -->
+          <section class="scr" id="scr-caisse">
+            <div class="cat">
+              <div class="search">Rechercher un article ou scanner un code-barres</div>
+              <div class="tiles">
+                <div class="tile" id="t-robe"><i style="--c:#3b6fd8"></i><b>Robe wax évasée</b><span>18 000</span></div>
+                <div class="tile"><i style="--c:#3f8f5a"></i><b>Ensemble pagne</b><span>25 000</span></div>
+                <div class="tile" id="t-chemise"><i style="--c:#e9e3d6"></i><b>Chemise lin</b><span>12 000</span></div>
+                <div class="tile"><i style="--c:#2b3a55"></i><b>Jean slim</b><span>15 000</span></div>
+                <div class="tile"><i style="--c:#f4f4f4"></i><b>Boubou brodé</b><span>35 000</span></div>
+                <div class="tile"><i style="--c:#111"></i><b>T-shirt oversize</b><span>6 000</span></div>
+                <div class="tile"><i style="--c:#7a1f2b"></i><b>Jupe plissée</b><span>10 000</span></div>
+                <div class="tile"><i style="--c:#a0522d"></i><b>Sac à main cuir</b><span>20 000</span></div>
+              </div>
+              <!-- choix taille / couleur -->
+              <div class="picker" id="picker">
+                <b id="pk-title">Robe wax évasée</b>
+                <small>Taille</small>
+                <div class="opts"><span>S</span><span id="pk-m">M</span><span id="pk-l">L</span><span>XL</span></div>
+                <small>Couleur</small>
+                <div class="opts"><span id="pk-bleu">Bleu</span><span>Orange</span><span id="pk-blanc">Blanc</span></div>
+                <div class="pk-stock" id="pk-stock">Stock ici : <b>4</b> · Boutique 2 : <b>1</b></div>
+                <span class="pk-add" id="pk-add">Ajouter au panier</span>
+              </div>
+            </div>
+
+            <div class="cart">
+              <div class="cart-h"><b>Panier</b><span>Vente V-1093</span></div>
+              <div class="lines">
+                <div class="line" id="l1"><div><b>Robe wax évasée</b><small>M · Bleu</small></div><span class="num">18 000</span></div>
+                <div class="line" id="l2"><div><b>Chemise lin manches courtes</b><small>L · Blanc</small></div><span class="num">12 000</span></div>
+              </div>
+              <div class="sum">
+                <div><span>Sous-total</span><b class="num" id="subtotal">0</b></div>
+                <div class="rem" id="rem-row"><span>Remise <em id="rem-btn">en FCFA</em></span><b class="num" id="rem">0</b></div>
+                <div class="minok" id="minok">✓ Au-dessus du prix minimum (25 000)</div>
+                <div class="total"><span>Total</span><b class="num" id="total">0</b></div>
+              </div>
+              <div class="pay">
+                <div class="modes">
+                  <span class="mode" style="--h:#7bd88f" id="m-esp">Espèces</span>
+                  <span class="mode" style="--h:#ff9f43">Orange Money</span>
+                  <span class="mode" style="--h:#f2d04b" id="m-mtn">MTN MoMo</span>
+                  <span class="mode" style="--h:#5fa8ff">Moov Money</span>
+                  <span class="mode" style="--h:#5fd4c4">Wave</span>
+                </div>
+                <div class="payline" id="p1"><span><i style="--h:#f2d04b"></i>MTN MoMo · réf. <em id="ref">…</em></span><b class="num">20 000</b></div>
+                <div class="payline" id="p2"><span><i style="--h:#7bd88f"></i>Espèces reçues</span><b class="num" id="cash">0</b></div>
+                <div class="rest"><span id="rest-l">Reste à payer</span><b class="num" id="rest">0</b></div>
+                <div class="change" id="change"><span>Monnaie à rendre</span><b class="num" id="chg">0</b></div>
+              </div>
+              <span class="validate" id="validate">Valider la vente</span>
+            </div>
+          </section>
+
+          <!-- écran tableau de bord -->
+          <section class="scr" id="scr-dash">
+            <div class="dash-h"><div><p class="eyebrow">Tableau de bord · aujourd'hui</p><h3>Les deux boutiques</h3></div><span class="live">● en direct</span></div>
+            <div class="kpis">
+              <div class="kpi"><small>Ventes du jour</small><b class="num" id="k-ca">460 000</b><em>FCFA, deux boutiques</em></div>
+              <div class="kpi"><small>Marge sur les ventes</small><b class="num" id="k-marge">199 200</b><em>prix de vente − prix de revient</em></div>
+              <div class="kpi"><small>Boutique 1 · Cocody</small><b class="num" id="k-b1">264 500</b><em>FCFA</em></div>
+              <div class="kpi"><small>Boutique 2 · Yopougon</small><b class="num" id="k-b2">195 500</b><em>FCFA</em></div>
+            </div>
+            <div class="dash-grid">
+              <div class="panel">
+                <h4>Ventes par caissier</h4>
+                <div class="hbars" id="vendeurs">
+                  <div><span>Awa <small>B1</small></span><div class="hb"><i id="v-awa" style="--w:85%"></i></div><b class="num" id="v-awa-n">148 000</b></div>
+                  <div><span>Junior <small>B1</small></span><div class="hb"><i style="--w:66.8%"></i></div><b class="num">116 500</b></div>
+                  <div><span>Mariam <small>B2</small></span><div class="hb"><i style="--w:64.2%"></i></div><b class="num">112 000</b></div>
+                  <div><span>Yao <small>B2</small></span><div class="hb"><i style="--w:47.9%"></i></div><b class="num">83 500</b></div>
+                </div>
+              </div>
+              <div class="panel">
+                <h4>Encaissé par mode de paiement</h4>
+                <div class="hbars modesbars">
+                  <div><span><i style="--h:#7bd88f"></i>Espèces</span><div class="hb"><i id="mo-esp" style="--w:96%;--h:#7bd88f"></i></div><b class="num" id="mo-esp-n">164 500</b></div>
+                  <div><span><i style="--h:#ff9f43"></i>Orange Money</span><div class="hb"><i style="--w:57.5%;--h:#ff9f43"></i></div><b class="num">98 500</b></div>
+                  <div><span><i style="--h:#f2d04b"></i>MTN MoMo</span><div class="hb"><i id="mo-mtn" style="--w:31.5%;--h:#f2d04b"></i></div><b class="num" id="mo-mtn-n">54 000</b></div>
+                  <div><span><i style="--h:#5fa8ff"></i>Moov Money</span><div class="hb"><i style="--w:18.1%;--h:#5fa8ff"></i></div><b class="num">31 000</b></div>
+                  <div><span><i style="--h:#5fd4c4"></i>Wave</span><div class="hb"><i style="--w:65.4%;--h:#5fd4c4"></i></div><b class="num">112 000</b></div>
+                </div>
+              </div>
+              <div class="panel wide">
+                <h4>Ventes des 7 derniers jours <small>Boutique 1 · Boutique 2</small></h4>
+                <div class="week" id="week">
+                  <div><i class="b1" style="--v:58%"></i><i class="b2" style="--v:44%"></i><span>lun.</span></div>
+                  <div><i class="b1" style="--v:63%"></i><i class="b2" style="--v:41%"></i><span>mar.</span></div>
+                  <div><i class="b1" style="--v:51%"></i><i class="b2" style="--v:49%"></i><span>mer.</span></div>
+                  <div><i class="b1" style="--v:70%"></i><i class="b2" style="--v:52%"></i><span>jeu.</span></div>
+                  <div><i class="b1" style="--v:76%"></i><i class="b2" style="--v:57%"></i><span>ven.</span></div>
+                  <div><i class="b1" style="--v:96%"></i><i class="b2" style="--v:71%"></i><span>sam.</span></div>
+                  <div><i class="b1" id="today-b1" style="--v:72%"></i><i class="b2" style="--v:54%"></i><span>auj.</span></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- écran point de caisse -->
+          <section class="scr" id="scr-point">
+            <div class="dash-h"><div><p class="eyebrow">Point de caisse · Boutique 1 · ce soir</p><h3>Attendu et compté, mode par mode</h3></div></div>
+            <table class="pt">
+              <thead><tr><th>Mode</th><th>Attendu</th><th>Compté</th><th>Écart</th></tr></thead>
+              <tbody>
+                <tr><td><i style="--h:#7bd88f"></i>Espèces</td><td class="num">102 500</td><td class="num" id="c1">…</td><td class="num" id="e1"></td></tr>
+                <tr><td><i style="--h:#ff9f43"></i>Orange Money</td><td class="num">61 000</td><td class="num" id="c2">…</td><td class="num" id="e2"></td></tr>
+                <tr><td><i style="--h:#f2d04b"></i>MTN MoMo</td><td class="num">52 000</td><td class="num" id="c3">…</td><td class="num" id="e3"></td></tr>
+                <tr><td><i style="--h:#5fa8ff"></i>Moov Money</td><td class="num">13 500</td><td class="num" id="c4">…</td><td class="num" id="e4"></td></tr>
+                <tr><td><i style="--h:#5fd4c4"></i>Wave</td><td class="num">62 000</td><td class="num" id="c5">…</td><td class="num" id="e5"></td></tr>
+              </tbody>
+              <tfoot><tr><td>Total</td><td class="num">291 000</td><td class="num" id="ctot">…</td><td class="num" id="etot"></td></tr></tfoot>
+            </table>
+            <p class="pt-note" id="pt-note">Écart de 500 FCFA en espèces : le gérant le voit tout de suite et demande une explication.</p>
+          </section>
+        </div>
+      </div>
+
+      <!-- imprimante et ticket -->
+      <div class="printer" id="printer"><div class="slot"></div>
+        <div class="ticket" id="ticket">
+          <b>BLACK JACK</b><small>Boutique 1 · Cocody</small><small>30/11/2026 14:14 · V-1093 · Awa</small>
+          <hr><p><span>Robe wax évasée M Bleu</span><span>18 000</span></p><p><span>Chemise lin L Blanc</span><span>12 000</span></p><p><span>Remise</span><span>−3 500</span></p>
+          <hr><p class="tt"><span>TOTAL</span><span>26 500</span></p><p><span>MTN MoMo</span><span>20 000</span></p><p><span>Espèces reçues</span><span>10 000</span></p><p><span>Monnaie rendue</span><span>3 500</span></p>
+          <hr><small>Merci de votre visite</small>
+        </div>
+      </div>
+
+      <!-- vente enregistrée -->
+      <div class="saved" id="saved">
+        <b>✓ Vente V-1093 enregistrée</b>
+        <span>Stock Boutique 1 : Robe wax M Bleu <em>4 → 3</em> · Chemise lin L Blanc <em>2 → 1</em></span>
+        <span>Envoyée au tableau de bord du gérant</span>
+      </div>
+
+      <!-- cartons titre -->
+      <div class="card-title" id="ct-intro">
+        <p class="eyebrow"><b>♠</b> Une vente chez Black Jack</p>
+        <h2>Pourquoi un logiciel ?</h2>
+        <ul>
+          <li id="why1">Plus d'erreur de monnaie ni de vente oubliée dans le cahier.</li>
+          <li id="why2">Chaque franc rangé par mode de paiement : espèces, Orange, MTN, Moov, Wave.</li>
+          <li id="why3">Le gérant voit tout, boutique par boutique et caissier par caissier.</li>
+        </ul>
+      </div>
+      <div class="card-title" id="ct-outro">
+        <p class="eyebrow"><b>♣</b> En résumé</p>
+        <h2>Une vente en une minute,<br><em>tout est tracé</em>.</h2>
+        <p>Remise contrôlée, paiement mixte, monnaie calculée, ticket, stock à jour, et le gérant informé en direct.</p>
+      </div>
+
+      <!-- curseur -->
+      <div class="cursor" id="cursor"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M4 2l15 9-7 1.6L8.6 20z" fill="#fff" stroke="#000" stroke-width="1.4" stroke-linejoin="round"/></svg><i id="ring"></i></div>
+    </div>
+  </div>
+
+  <div class="captions" aria-live="polite">
+    <span class="cap-k" id="cap-k">Introduction</span>
+    <p id="cap">Pourquoi un logiciel pour les boutiques Black Jack ?</p>
+  </div>
+
+  <div class="controls">
+    <button type="button" class="btn primary" id="play" aria-pressed="true">❚❚ Pause</button>
+    <button type="button" class="btn" id="restart">↺ Revoir</button>
+    <div class="progress"><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Position dans la démo"></div>
+    <button type="button" class="btn" id="speed" aria-label="Vitesse">1×</button>
+  </div>
+  <nav class="chapters" id="chapters" aria-label="Étapes"></nav>
+</main>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="film.js"></script>
+</body>
+</html>

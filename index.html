@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="fr" data-theme="minuit">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Black Jack · Logiciel de gestion</title>
+<meta name="description" content="Démonstration du logiciel de gestion des boutiques Black Jack : caisse avec mobile money, stock des deux boutiques, fournisseurs payés par tranches, tableau de bord.">
+<meta property="og:title" content="Black Jack · Logiciel de gestion des boutiques">
+<meta property="og:description" content="Caisse avec Orange Money, MTN, Moov, Wave et espèces, stock des deux boutiques, dettes fournisseurs, tableau de bord. Démo avec données fictives.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0b0c'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-size='20' fill='%23c6f432'%3E%E2%99%A0%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#hall"><b>Black <i>Jack</i></b><span>Gestion des boutiques</span></a>
+  <nav aria-label="Sections">
+    <a href="#caisse">Caisse</a><a href="#stock">Stock</a><a href="#fournisseurs">Fournisseurs</a><a href="#tableau">Tableau de bord</a>
+  </nav>
+  <div class="themes" role="group" aria-label="Thème de couleur">
+    <button type="button" class="sw" data-set-theme="minuit" aria-label="Thème Minuit" title="Minuit"><i style="--a:#0b0b0c;--b:#ffffff;--c:#c6f432"></i></button>
+    <button type="button" class="sw" data-set-theme="marine" aria-label="Thème Marine" title="Marine"><i style="--a:#14213d;--b:#f4ede0;--c:#ff6b5b"></i></button>
+    <button type="button" class="sw" data-set-theme="foret" aria-label="Thème Forêt" title="Forêt"><i style="--a:#1f3d2b;--b:#e8dcc4;--c:#8b5cf6"></i></button>
+  </div>
+  <a class="btn primary" href="film.html">▶ Voir la démo animée</a>
+</header>
+
+<main>
+<section class="cine cine-intro" id="hall" aria-label="Ouverture">
+  <div class="cine-stage">
+    <div class="screen" aria-hidden="true">
+      <div class="mock">
+        <div class="mock-bar"><i></i><i></i><i></i><span>Black Jack · Tableau de bord · deux boutiques</span></div>
+        <div class="mock-body">
+          <div class="mock-side"><b>Black Jack</b><span>Caisse</span><span>Stock</span><span>Fournisseurs</span><span class="on">Tableau de bord</span><span>Point de caisse</span></div>
+          <div class="mock-main">
+            <div class="mock-kpis">
+              <div><small>Ventes du jour</small><b>486 500</b></div>
+              <div><small>Boutique 1</small><b>291 000</b></div>
+              <div><small>Boutique 2</small><b>195 500</b></div>
+              <div><small>Marge</small><b>210 700</b></div>
+            </div>
+            <div class="mock-modes"><span>Espèces</span><span>Orange Money</span><span>MTN MoMo</span><span>Moov Money</span><span>Wave</span></div>
+            <div class="mock-chart"><i style="height:42%"></i><i style="height:55%"></i><i style="height:38%"></i><i style="height:61%"></i><i style="height:47%"></i><i style="height:72%"></i><i style="height:58%"></i><i style="height:66%"></i><i style="height:49%"></i><i style="height:80%"></i><i style="height:63%"></i><i style="height:88%"></i><i style="height:70%"></i><i style="height:94%"></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <svg class="mask-cover" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <defs>
+        <mask id="bj-mask" maskUnits="userSpaceOnUse" x="-4000" y="-4000" width="10000" height="10000">
+          <rect x="-4000" y="-4000" width="10000" height="10000" fill="white"/>
+          <text id="mask-word" x="800" y="520" text-anchor="middle">BLACK JACK</text>
+        </mask>
+      </defs>
+      <rect class="cover" x="-4000" y="-4000" width="10000" height="10000" mask="url(#bj-mask)"/>
+      <text id="mask-outline" x="800" y="520" text-anchor="middle">BLACK JACK</text>
+    </svg>
+    <div class="intro-copy">
+      <p class="eyebrow"><b>♠</b> Logiciel de gestion · deux boutiques de vêtements · Abidjan</p>
+      <h1>Chaque vente, chaque franc, <em>dans les deux boutiques</em>.</h1>
+      <p class="hint">Faites défiler</p>
+    </div>
+    <div class="screen-caption">
+      <p class="eyebrow">Le logiciel</p>
+      <h2 class="words">Deux boutiques, un seul tableau de bord</h2>
+      <p>Les ventes, l'argent encaissé par mode de paiement, le stock et les dettes, à jour sur l'ordinateur du gérant.</p>
+    </div>
+  </div>
+</section>
+
+<section class="room" id="caisse">
+  <header class="room-head">
+    <span class="room-no">♠ 01</span>
+    <div><h2 class="words">Encaisser comme à Abidjan</h2>
+      <p>Pas de terminal de carte : le vendeur note comment le client a payé. Espèces, Orange Money, MTN MoMo, Moov Money ou Wave, et même plusieurs à la fois.</p></div>
+  </header>
+  <div class="rows">
+    <article class="orow wide">
+      <span class="id">CAI-03 · CAI-04</span>
+      <h3>Une partie en mobile money, le reste en espèces</h3>
+      <p>La cliente paie 20 000 FCFA par Wave et donne un billet de 10 000 pour le reste. Le logiciel calcule la monnaie.</p>
+      <div class="calc">
+        <div><small>À payer</small><b class="num">26 500</b></div>
+        <div><small>Wave + espèces reçues</small><b class="num">20 000 + 10 000</b></div>
+        <div class="acc"><small>Monnaie à rendre</small><b class="num">3 500</b></div>
+      </div>
+    </article>
+    <article class="orow">
+      <span class="id">CAI-02</span>
+      <h3>Tous les modes de paiement</h3>
+      <div class="chips"><span class="chip" style="--hue:#7bd88f"><i></i>Espèces</span><span class="chip" style="--hue:#ff9f43"><i></i>Orange Money</span><span class="chip" style="--hue:#f2d04b"><i></i>MTN MoMo</span><span class="chip" style="--hue:#5fa8ff"><i></i>Moov Money</span><span class="chip" style="--hue:#5fd4c4"><i></i>Wave</span></div>
+      <p>Avec le numéro de transaction, pour vérifier le soir.</p>
+    </article>
+    <article class="orow">
+      <span class="id">CAI-06 · CAI-07 · CAI-08</span>
+      <h3>Remise et prix discuté</h3>
+      <p>Remise en % ou en FCFA. Le vendeur peut baisser le prix, jamais sous le prix minimum sans l'accord du gérant.</p>
+    </article>
+    <article class="orow">
+      <span class="id">CAI-09</span>
+      <h3>Crédit et avances</h3>
+      <p>Le client paie une avance : le logiciel suit le reste à payer, versement après versement.</p>
+    </article>
+    <article class="orow">
+      <span class="id">LIV-02 · LIV-04</span>
+      <h3>Livraison</h3>
+      <p>Frais payés au livreur ou à la boutique, paiement à la livraison, et ce que chaque livreur doit encore reverser.</p>
+    </article>
+  </div>
+</section>
+
+<section class="cine cine-title" aria-hidden="true">
+  <div class="cine-stage"><p class="giant" data-giant>02<sup>♥</sup></p><p class="giant-label words">Le stock des deux boutiques</p></div>
+</section>
+
+<section class="room" id="stock">
+  <header class="room-head">
+    <span class="room-no">♥ 02</span>
+    <div><h2 class="words">Savoir ce qu'il y a, et où</h2>
+      <p>Chaque modèle, chaque taille, chaque couleur, dans chaque boutique. Une cliente demande un M en bleu : on sait tout de suite si l'autre boutique l'a.</p></div>
+  </header>
+  <div class="rows">
+    <article class="orow wide">
+      <span class="id">STK-02 · STK-03</span>
+      <h3>Transfert entre boutiques</h3>
+      <div class="split"><div><small>Boutique 1, Cocody</small><b class="num">4</b></div><span>→ 2 →</span><div><small>Boutique 2, Yopougon</small><b class="num">0 → 2</b></div></div>
+      <p>Robe wax évasée, bleu, taille M. Le bon de transfert garde la trace.</p>
+    </article>
+    <article class="orow"><span class="id">STK-06</span><h3>Alertes de rupture</h3><p>Prévenu quand une taille passe sous le seuil, avant que le client ne reparte les mains vides.</p></article>
+    <article class="orow"><span class="id">STK-08</span><h3>Articles qui dorment</h3><p>Ce qui ne s'est pas vendu depuis 1, 2 ou 3 mois : à solder ou à envoyer dans l'autre boutique.</p></article>
+    <article class="orow"><span class="id">ART-03</span><h3>Prix de revient</h3><p>Prix d'achat plus transport, transitaire et douane : la vraie marge de chaque article.</p></article>
+  </div>
+</section>
+
+<section class="cine cine-title" aria-hidden="true">
+  <div class="cine-stage"><p class="giant" data-giant>03<sup>♦</sup></p><p class="giant-label words">Fournisseurs et tranches</p></div>
+</section>
+
+<section class="room" id="fournisseurs">
+  <header class="room-head">
+    <span class="room-no">♦ 03</span>
+    <div><h2 class="words">Ce que vous devez, à qui, pour quand</h2>
+      <p>Chaque arrivage avec sa date, son montant, ce qui est déjà payé et ce qui reste. Chaque tranche est notée.</p></div>
+  </header>
+  <div class="rows">
+    <article class="orow wide">
+      <span class="id">FOU-02 · FOU-04</span>
+      <h3>Arrivage d'octobre, Istanbul</h3>
+      <p>2 850 000 FCFA, dont 1 700 000 déjà versés en deux tranches. Reste 1 150 000, à payer dans 6 jours.</p>
+      <div class="bar2" role="img" aria-label="60 % payé"><i style="--w:60%"></i></div>
+    </article>
+    <article class="orow"><span class="id">FOU-05</span><h3>Rappels d'échéance</h3><p>Prévenu quelques jours avant chaque date de paiement.</p></article>
+  </div>
+</section>
+
+<section class="cine cine-title" aria-hidden="true">
+  <div class="cine-stage"><p class="giant" data-giant>04<sup>♣</sup></p><p class="giant-label words">Le tableau de bord</p></div>
+</section>
+
+<section class="room" id="tableau">
+  <header class="room-head">
+    <span class="room-no">♣ 04</span>
+    <div><h2 class="words">Tout voir sans être dans la boutique</h2>
+      <p>Les ventes de chaque caissier, la marge, l'argent encaissé par mode de paiement, et la comparaison des deux boutiques.</p></div>
+  </header>
+  <div class="rows">
+    <article class="orow"><span class="id">TDB-01</span><h3>Ventes du jour, de la semaine, du mois</h3><p>Par boutique et au total.</p></article>
+    <article class="orow"><span class="id">TDB-02</span><h3>Par mode de paiement</h3><p>Combien en espèces, combien sur chaque compte mobile money : le point de caisse se fait en quelques minutes.</p></article>
+    <article class="orow"><span class="id">EQU-02</span><h3>Ventes par vendeur</h3><p>Qui a vendu quoi, pour les objectifs et les primes.</p></article>
+  </div>
+</section>
+
+<section class="final">
+  <p class="eyebrow">Démonstration</p>
+  <h2>Le voir <em>tourner</em>.</h2>
+  <p>La démo animée joue une vente du début à la fin, puis montre ce que voit le gérant. La démo cliquable vous laisse encaisser vous-même. Les données sont fictives.</p>
+  <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+    <a class="btn primary" href="film.html">▶ Voir la démo animée</a>
+    <a class="btn" href="app.html">Essayer la démo cliquable</a>
+  </div>
+</section>
+</main>
+<footer class="foot"><span>Black Jack · démonstration, données fictives</span><span>Logiciel pour ordinateur Windows, Mac ou Linux</span></footer>
+
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="vendor/lenis.min.js" defer></script>
+<script src="cinema.js" defer></script>
+</body>
+</html>
