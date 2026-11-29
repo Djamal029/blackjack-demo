@@ -1,15 +1,20 @@
-# Black Jack · démonstration
+# Black Jack · démo animée
 
-Démonstration du futur logiciel de gestion des deux boutiques de vêtements Black Jack, à Abidjan.
-Toutes les données sont **fictives** et restent dans le navigateur du visiteur.
+Démo animée du futur logiciel de gestion des deux boutiques de vêtements Black Jack, à Abidjan.
+Les données sont **fictives**. Le vrai logiciel tournera sur ordinateur (Windows, Mac ou Linux).
 
-| Page | Contenu |
-|---|---|
-| `index.html` | Présentation : caisse, stock, fournisseurs, tableau de bord |
-| `film.html` | Démo animée : une vente du début à la fin, puis la vue du gérant (pause, retour en arrière, étapes, vitesse) |
-| `app.html` | Démo cliquable : encaisser (mobile money, espèces, monnaie, remise, crédit, livraison), transférer du stock, payer un fournisseur par tranche, tableau de bord, point de caisse |
+Le film (environ 1 min 30, avec pause, retour en arrière, étapes et vitesse) montre :
 
-Le vrai logiciel tournera sur ordinateur (Windows, Mac ou Linux). Cette démo est un site statique publié avec GitHub Pages.
+1. pourquoi un logiciel ;
+2. le scan du code QR d'une étiquette ;
+3. la recherche par catégorie puis par marque, avec de vraies photos ;
+4. la disponibilité dans les deux boutiques et le transfert ;
+5. la remise contrôlée par le prix minimum ;
+6. le paiement mixte MTN MoMo + espèces, et la monnaie rendue ;
+7. le ticket ;
+8. l'enregistrement de la vente et la mise à jour du stock ;
+9. le tableau de bord du gérant (ventes par caissier, marge, modes de paiement) ;
+10. le point de caisse.
 
 ## Lancer en local
 
@@ -18,6 +23,7 @@ python -m http.server 8050
 # puis ouvrir http://127.0.0.1:8050
 ```
 
-## Bibliothèques
+## Crédits
 
-GSAP, ScrollTrigger et Lenis sont copiées dans `vendor/` (licences dans `vendor/LICENCES.md`). Polices Google Fonts : Instrument Serif, Inter, JetBrains Mono.
+Photos sous licence Creative Commons (auteurs et licences dans `img/credits.json` et en bas de la page).
+GSAP est copié dans `vendor/` (licence dans `vendor/LICENCES.md`).
