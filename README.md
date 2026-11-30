@@ -6,7 +6,7 @@ Les données sont **fictives**. Le vrai logiciel tournera sur ordinateur (Window
 Le film (environ 1 min 30, avec pause, retour en arrière, étapes et vitesse) montre :
 
 1. pourquoi un logiciel ;
-2. le scan du code QR d'une étiquette ;
+2. le scan du code-barres d'une étiquette à la douchette ;
 3. la recherche par catégorie puis par marque, avec de vraies photos ;
 4. la disponibilité dans les deux boutiques et le transfert ;
 5. la remise contrôlée par le prix minimum ;

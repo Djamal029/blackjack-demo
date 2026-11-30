@@ -191,7 +191,7 @@
 .label svg { width: 150px; height: 150px; }
 .label b { font: 700 14px var(--mono); letter-spacing: .14em; }
 .label small { font: 500 12px var(--mono); color: #444; }
-.laser { position: absolute; left: 30px; right: 30px; top: 40px; height: 3px; background: #ff3b3b; box-shadow: 0 0 14px 3px rgba(255, 59, 59, .7); }
+.laser { position: absolute; left: 40px; right: 40px; top: 52%; height: 3px; transform-origin: 50% 50%; background: #ff3b3b; box-shadow: 0 0 14px 3px rgba(255, 59, 59, .7); }
 .scanner p { margin: 0; color: #e8e8e8; font-size: 17px; }
 .scanner p.ok { color: var(--ok); font-weight: 600; }
 
@@ -221,3 +221,10 @@
 .credits a { color: var(--ink-2); }
 
 .picker .pk-stock b { font: 600 15px var(--sans); color: var(--accent); }
+
+/* étiquette avec code-barres EAN-13, lue à la douchette */
+.label { width: 320px; padding: 16px 18px; gap: 6px; }
+.label svg { width: 280px; height: 188px; }
+.label .price { font: 700 18px var(--sans); }
+
+.av { gap: 8px; font-size: 12px; white-space: nowrap; }

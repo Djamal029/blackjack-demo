@@ -57,20 +57,21 @@
   cap(t + 5, "Pourquoi un logiciel ?", "Voici une vente complète, puis ce que voit le gérant le soir.");
   hide(E("ct-intro"), t + 8, 0.5);
 
-  // ===== 2. Scan du code QR =====
-  t = 8.6; chapter("Code QR", t);
-  cap(t, "Code QR", "14 h 12, Boutique 1 à Cocody. Mme Kouassi apporte une robe wax. Awa scanne le code QR de l'étiquette.");
+  // ===== 2. Scan du code-barres =====
+  t = 8.6; chapter("Code-barres", t);
+  cap(t, "Code-barres", "14 h 12, Boutique 1 à Cocody. Mme Kouassi apporte une robe wax. Awa passe la douchette sur le code-barres de l'étiquette.");
   t = tap(E("qr-btn"), t + 0.3, 1);
   show(E("scanner"), t, 0.4);
-  tl.fromTo(E("laser"), { y: 0 }, { y: 250, duration: 0.9, repeat: 1, yoyo: true, ease: "sine.inOut", immediateRender: false }, t + 0.4);
-  state(E("scan-msg"), t + 2.3, { text: "✓ Robe wax évasée, taille M · BJ-01-VIO-M", cls: "ok" });
-  cap(t + 2.3, "Code QR", "Article trouvé en une seconde, sans chercher dans le rayon ni taper le nom.");
+  tl.fromTo(E("laser"), { scaleX: 0, opacity: 1 }, { scaleX: 1, duration: 0.35, ease: "power2.out", immediateRender: false }, t + 0.5);
+  tl.to(E("laser"), { opacity: 0.25, duration: 0.12, repeat: 7, yoyo: true }, t + 0.9);
+  state(E("scan-msg"), t + 2.3, { text: "Bip ! ✓ Robe wax évasée, M, violet · 2001001000011", cls: "ok" });
+  cap(t + 2.3, "Code-barres", "Bip : l'article est trouvé en une seconde, avec sa taille et sa couleur, sans rien taper.");
   hide(E("scanner"), t + 3.6);
   show(E("pk-robe"), t + 3.8, 0.4);
   t += 4.3;
   t = tap(E("pr-m"), t, 0.6); state(E("pr-m"), t, { cls: "sel" });
   t = tap(E("pr-vio"), t + 0.1, 0.5); state(E("pr-vio"), t, { cls: "sel" });
-  cap(t, "Code QR", "La fiche montre le stock des deux boutiques : 4 ici, 1 à Yopougon.");
+  cap(t, "Code-barres", "La fiche montre le stock des deux boutiques : 4 ici, 1 à Yopougon.");
   t = tap(E("pr-add"), t + 0.6, 0.6);
   hide(E("pk-robe"), t + 0.1, 0.25);
   show(E("l1"), t + 0.2);
