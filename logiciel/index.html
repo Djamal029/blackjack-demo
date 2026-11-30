@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="fr" data-theme="minuit">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Black Jack · Le vrai logiciel, écran par écran</title>
+<meta name="description" content="Visite guidée du logiciel de caisse et de gestion Black Jack, avec les vraies captures d'écran : vente, clients, factures, stock, fournisseurs, point de caisse, rapports PDF, comptes et journal.">
+<meta property="og:title" content="Black Jack · Le vrai logiciel, écran par écran">
+<meta property="og:description" content="40 écrans réels commentés, et des exemples de rapports PDF. Données fictives.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0b0c'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-size='20' fill='%23c6f432'%3E%E2%99%A0%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="../style.css">
+<script src="../theme.js"></script>
+<style>
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; padding: 18px clamp(16px, 4vw, 48px); border-bottom: 1px solid var(--rule); }
+.logo { text-decoration: none; display: flex; flex-direction: column; gap: 2px; }
+.logo b { font: 400 26px/1 var(--serif); } .logo b i { color: var(--accent); }
+.logo span { font: 500 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.links { display: flex; gap: 8px; margin-left: auto; flex-wrap: wrap; }
+.links a { font: 500 13px/1 var(--sans); text-decoration: none; padding: 9px 14px; border-radius: 999px; border: 1px solid var(--rule-strong); }
+.links a.on { background: var(--accent-fill); color: var(--on-accent); border-color: transparent; }
+.themes { display: flex; gap: 6px; }
+.sw { width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--rule-strong); background: none; padding: 3px; cursor: pointer; }
+.sw i { display: block; width: 100%; height: 100%; border-radius: 50%; background: conic-gradient(var(--a) 0 50%, var(--b) 0 75%, var(--c) 0); }
+.sw[aria-pressed="true"] { outline: 2px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 1320px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 48px); }
+.hero { padding: clamp(28px, 6vw, 64px) 0 28px; display: grid; gap: 18px; }
+.hero h1 { font: 400 clamp(38px, 6vw, 76px)/1.02 var(--serif); margin: 0; letter-spacing: -.01em; }
+.hero h1 i { color: var(--accent); }
+.hero p.lead { max-width: 760px; color: var(--ink-2); font-size: 18px; margin: 0; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 14px; overflow: hidden; margin-top: 10px; }
+.facts div { background: var(--sheet); padding: 16px 18px; }
+.facts b { display: block; font: 400 30px/1.1 var(--serif); color: var(--accent); }
+.facts span { color: var(--muted); font-size: 13.5px; }
+.tour { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 24px; padding: 18px 0 40px; align-items: start; }
+.chapters { position: sticky; top: 16px; display: grid; gap: 4px; background: var(--sheet); border: 1px solid var(--rule); border-radius: 14px; padding: 8px; }
+.chapters button { all: unset; cursor: pointer; display: grid; grid-template-columns: 26px 1fr auto; gap: 8px; align-items: baseline; padding: 10px 10px; border-radius: 10px; }
+.chapters button:hover { background: var(--sheet-2); }
+.chapters button[aria-current="true"] { background: var(--accent-fill); color: var(--on-accent); }
+.chapters .n { font: 600 12px/1 var(--mono); opacity: .7; }
+.chapters .t { font-weight: 600; font-size: 14.5px; }
+.chapters .c { font: 500 11.5px/1 var(--mono); opacity: .7; }
+.stagebox { display: grid; gap: 14px; min-width: 0; }
+.frame { background: var(--night); border: 1px solid var(--night-line); border-radius: 14px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,.35); }
+.bar { display: flex; align-items: center; gap: 7px; padding: 10px 14px; border-bottom: 1px solid var(--night-line); color: var(--night-muted); font: 500 12px/1 var(--mono); }
+.bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--night-line); }
+.bar span { margin-left: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.shot { display: block; position: relative; aspect-ratio: 1375 / 939; background: #fff; cursor: zoom-in; }
+.shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: opacity .25s ease; }
+.cap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px; align-items: start; }
+.cap .k { font: 600 11.5px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.cap .k b { color: var(--accent); }
+.cap h2 { font: 400 clamp(26px, 3vw, 36px)/1.1 var(--serif); margin: 8px 0 6px; }
+.cap p { margin: 0; color: var(--ink-2); max-width: 760px; }
+.ctrl { display: flex; gap: 8px; }
+.ctrl button { width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--rule-strong); background: var(--sheet); color: var(--ink); cursor: pointer; font: 600 18px/1 var(--sans); }
+.ctrl button.play { background: var(--accent-fill); color: var(--on-accent); border-color: transparent; }
+.progress { height: 4px; background: var(--rule); border-radius: 4px; overflow: hidden; }
+.progress span { display: block; height: 100%; background: var(--accent-fill); transition: width .3s ease; }
+.thumbs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; }
+.thumbs button { all: unset; cursor: pointer; flex: 0 0 132px; border-radius: 8px; overflow: hidden; border: 2px solid transparent; opacity: .65; background: #fff; }
+.thumbs button[aria-current="true"] { border-color: var(--accent); opacity: 1; }
+.thumbs img { display: block; width: 100%; aspect-ratio: 1375 / 939; object-fit: cover; object-position: top left; }
+.hint { color: var(--muted); font-size: 13px; }
+.reports { padding: 10px 0 40px; border-top: 1px solid var(--rule); }
+.reports h2 { font: 400 clamp(28px, 3.4vw, 44px)/1.1 var(--serif); margin: 28px 0 8px; }
+.reports p { color: var(--ink-2); max-width: 720px; margin: 0 0 18px; }
+.reports ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+.reports a { display: flex; align-items: center; gap: 12px; padding: 16px; border: 1px solid var(--rule); border-radius: 12px; background: var(--sheet); text-decoration: none; font-weight: 600; }
+.reports a:hover { border-color: var(--accent); }
+.reports a span { font: 600 11px/1 var(--mono); background: var(--accent-fill); color: var(--on-accent); padding: 5px 7px; border-radius: 6px; }
+footer.note { border-top: 1px solid var(--rule); padding: 22px 0 40px; color: var(--muted); font-size: 13.5px; display: grid; gap: 6px; }
+@media (max-width: 920px) {
+  .tour { grid-template-columns: 1fr; }
+  .chapters { position: static; grid-auto-flow: column; grid-auto-columns: max-content; overflow-x: auto; }
+  .chapters button { grid-template-columns: auto auto; }
+  .chapters .c { display: none; }
+  .cap { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .shot img, .progress span { transition: none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html"><b>Black <i>Jack</i></b><span>Logiciel de caisse et de gestion</span></a>
+  <nav class="links" aria-label="Démos">
+    <a href="../index.html">Démo animée</a>
+    <a class="on" href="./" aria-current="page">Le vrai logiciel</a>
+  </nav>
+  <div class="themes" role="group" aria-label="Thème de couleur">
+    <button type="button" class="sw" data-set-theme="minuit" aria-label="Thème Minuit"><i style="--a:#0b0b0c;--b:#ffffff;--c:#c6f432"></i></button>
+    <button type="button" class="sw" data-set-theme="marine" aria-label="Thème Marine"><i style="--a:#14213d;--b:#f4ede0;--c:#ff6b5b"></i></button>
+    <button type="button" class="sw" data-set-theme="foret" aria-label="Thème Forêt"><i style="--a:#1f3d2b;--b:#e8dcc4;--c:#8b5cf6"></i></button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow"><b>♠</b> Visite guidée · captures réelles du logiciel</p>
+    <h1>Le vrai logiciel, <i>écran par écran.</i></h1>
+    <p class="lead">Une journée dans une boutique de vêtements à Abidjan : une vente payée en Mobile Money et en espèces, un client à crédit, une commande au fournisseur, le point de caisse, puis les rapports du gérant. Toutes les images viennent du logiciel installé sur un PC, sans retouche.</p>
+    <div class="facts">
+      <div><b>Hors ligne</b><span>Fonctionne sans internet, les données restent dans la boutique</span></div>
+      <div><b>40 écrans</b><span>Commentés, dans l'ordre d'une vraie journée</span></div>
+      <div><b>7 rapports</b><span>Imprimables ou enregistrés en PDF, avec filtres</span></div>
+      <div><b>Chaque compte</b><span>Ses droits, ses couleurs, et un journal de toutes les actions</span></div>
+    </div>
+  </section>
+
+  <section class="tour" aria-label="Visite guidée">
+    <nav class="chapters" id="chapters" aria-label="Chapitres"></nav>
+    <div class="stagebox">
+      <div class="frame">
+        <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span id="wintitle">Caisse Boutique</span></div>
+        <a class="shot" id="shot" target="_blank" rel="noopener" title="Voir l'image en grand"><img id="img" alt=""></a>
+      </div>
+      <div class="progress" aria-hidden="true"><span id="prog"></span></div>
+      <div class="cap">
+        <div aria-live="polite">
+          <p class="k" id="count"></p>
+          <h2 id="title"></h2>
+          <p id="text"></p>
+        </div>
+        <div class="ctrl">
+          <button type="button" id="prev" aria-label="Écran précédent">←</button>
+          <button type="button" id="play" class="play" aria-label="Lecture automatique">▶</button>
+          <button type="button" id="next" aria-label="Écran suivant">→</button>
+        </div>
+      </div>
+      <div class="thumbs" id="thumbs" aria-label="Écrans du chapitre"></div>
+      <p class="hint">Flèches du clavier pour avancer, espace pour la lecture automatique. Cliquez sur l'image pour la voir en grand.</p>
+    </div>
+  </section>
+
+  <section class="reports" id="rapports">
+    <h2>Exemples de rapports PDF</h2>
+    <p>Produits par le logiciel à partir des opérations de cette démonstration, avec les filtres choisis (période, employé, fournisseur, état du stock…).</p>
+    <ul><li><a href="rapports/rapport-ventes.pdf" target="_blank" rel="noopener"><span>PDF</span>Rapport des ventes</a></li><li><a href="rapports/rapport-points-de-caisse.pdf" target="_blank" rel="noopener"><span>PDF</span>Points de caisse et écarts</a></li><li><a href="rapports/rapport-stock.pdf" target="_blank" rel="noopener"><span>PDF</span>Articles et stock</a></li><li><a href="rapports/rapport-ruptures.pdf" target="_blank" rel="noopener"><span>PDF</span>Ruptures</a></li><li><a href="rapports/rapport-fournisseurs.pdf" target="_blank" rel="noopener"><span>PDF</span>Fournisseurs et achats</a></li><li><a href="rapports/rapport-employes.pdf" target="_blank" rel="noopener"><span>PDF</span>Activité des employés</a></li><li><a href="rapports/rapport-clients.pdf" target="_blank" rel="noopener"><span>PDF</span>Clients et fidélité</a></li></ul>
+  </section>
+
+  <footer class="note">
+    <span>Données fictives de démonstration : boutique « Black Jack Cocody », articles, clients et fournisseurs inventés.</span>
+    <span>En cours de réalisation : génération des codes-barres sous licence et import ou export du stock avec un modèle Excel.</span>
+  </footer>
+</main>
+
+<script>
+const STEPS = [{"c": 0, "img": "img/09-caisse-vide.webp", "w": 1375, "h": 939, "t": "L'écran de caisse", "x": "Une barre pour scanner ou chercher, des filtres en pastilles, une tuile par article et le panier à droite. Le bouton « Encaisser » (touche F4) est toujours au même endroit."}, {"c": 0, "img": "img/10-filtre-chaussures.webp", "w": 1375, "h": 939, "t": "Filtrer en un clic", "x": "On touche « Chaussures » : la caisse ne montre plus que les chaussures, et les lignes Marque, Pointure et Couleur apparaissent au fur et à mesure. Les chiffres indiquent combien d'articles restent."}, {"c": 0, "img": "img/11-filtre-chaussures-nike-pointures.webp", "w": 1375, "h": 939, "t": "Les filtres se combinent", "x": "Chaussures, puis Nike : il ne reste que l'Air Force 1, avec ses pointures disponibles (40 à 43) et sa couleur. Une croix efface tout d'un coup."}, {"c": 0, "img": "img/12-choix-pointure.webp", "w": 1375, "h": 939, "t": "Choisir la pointure", "x": "Un clic sur la tuile ouvre les pointures en gros boutons, avec le stock de chacune. Une pointure épuisée est barrée et ne peut pas être vendue."}, {"c": 0, "img": "img/13-caisse-panier.webp", "w": 1375, "h": 939, "t": "Le panier", "x": "Air Force 1 en 42, une robe wax scannée au code-barres, une chemise en lin. Quantité, prix discuté par ligne, remise en % ou en montant (ici 5 000) : le total se met à jour tout de suite."}, {"c": 0, "img": "img/14-encaisser.webp", "w": 1375, "h": 939, "t": "Encaisser", "x": "Une seule fenêtre : on touche le mode de paiement. Espèces, Orange Money, MTN MoMo, Moov Money, Wave (carte et virement aussi)."}, {"c": 0, "img": "img/15-encaisser-momo-especes-monnaie.webp", "w": 1375, "h": 939, "t": "Paiement mixte et monnaie", "x": "50 000 par MTN MoMo avec la référence du SMS, le reste en espèces. Le logiciel propose les billets (compte exact, 30 000…) et affiche la monnaie à rendre : 10 000."}, {"c": 0, "img": "img/16-ticket.webp", "w": 1375, "h": 939, "t": "Le ticket", "x": "La vente est enregistrée avec un numéro de facture unique et impossible à deviner. Le ticket porte le nom de la boutique, l'adresse, les numéros, le caissier ou la caissière et le détail des paiements."}, {"c": 1, "img": "img/17-nouveau-client-fidelite.webp", "w": 1375, "h": 939, "t": "Enregistrer un client (si on veut)", "x": "À l'encaissement, « Ajouter un client » : nom, prénom, téléphone et son accord pour être recontacté (offres, nouveautés). Rien n'est obligatoire pour une vente au comptant."}, {"c": 1, "img": "img/18-encaisser-credit-client.webp", "w": 1375, "h": 939, "t": "Vente à crédit", "x": "Le client paie 2 000 par Wave sur 5 000 : le reste (3 000) est noté sur son compte. Sans client choisi, la vente à crédit est impossible."}, {"c": 1, "img": "img/24-client-fidelite-et-credit.webp", "w": 1375, "h": 939, "t": "La fiche client", "x": "Ce qu'il doit, ses achats, le total dépensé, la date du dernier achat et son accord de fidélité. On encaisse ses remboursements par tranches, dans le mode de son choix."}, {"c": 2, "img": "img/22-factures-recherche-recu.webp", "w": 1375, "h": 939, "t": "Chercher une facture", "x": "Par numéro de facture, nom ou téléphone du client, article vendu, dates ou caissier. Un clic sur une colonne trie le tableau ; un clic sur une ligne affiche le reçu."}, {"c": 2, "img": "img/23-retour-articles.webp", "w": 1375, "h": 939, "t": "Retour d'articles", "x": "On choisit les articles rendus et le mode de remboursement (ou un avoir pour le client). Le stock est remis à jour et le retour reçoit son propre numéro. Le gérant peut aussi annuler une vente du jour."}, {"c": 3, "img": "img/01-nouvel-article-chaussure.webp", "w": 1375, "h": 939, "t": "Créer un article", "x": "On choisit le type (vêtement, chaussure, accessoire) puis la catégorie en un clic. Les pointures et les couleurs se cochent ; le logiciel crée une ligne de stock et un code par combinaison."}, {"c": 3, "img": "img/02-nouvel-article-montre.webp", "w": 1375, "h": 939, "t": "Les bonnes tailles selon la catégorie", "x": "Une montre est en taille unique, des chaussettes en 39-42 ou 43-46, une ceinture en 85 à 110. Le fournisseur peut être indiqué dès la création, avec ce qui a déjà été payé."}, {"c": 3, "img": "img/03-articles-et-stock.webp", "w": 1375, "h": 939, "t": "Tout le stock", "x": "Chaque taille et chaque couleur a son stock, son code et ses prix (vente, minimum de négociation, coût). Les ruptures et le stock faible ressortent en couleur."}, {"c": 3, "img": "img/04-reception-marchandise.webp", "w": 1375, "h": 939, "t": "Recevoir de la marchandise", "x": "« Réception de marchandise » : on cherche ou on scanne l'article et on saisit la quantité reçue. Ici 3 pointures 42 et 2 pointures 43 d'Air Force 1, avec le nom du fournisseur et le numéro du bon."}, {"c": 4, "img": "img/05-nouvelle-commande-fournisseur.webp", "w": 1375, "h": 939, "t": "Une commande fournisseur", "x": "Achat au lot ou à la pièce : 2 lots de 12 boxers à 30 000 le lot (le logiciel calcule 2 500 la pièce), 10 débardeurs à 1 800. Acompte de 40 000 par Orange Money, date limite de paiement."}, {"c": 4, "img": "img/06-commande-reception.webp", "w": 1375, "h": 939, "t": "La réception", "x": "Quand la marchandise arrive, on valide les quantités reçues (même en plusieurs fois). Le stock augmente et le coût de revient moyen de chaque article est recalculé."}, {"c": 4, "img": "img/07-commande-detail-paiements.webp", "w": 1375, "h": 939, "t": "Les paiements par tranches", "x": "Total 78 000, déjà payé 60 000 (40 000 Orange Money puis 20 000 en espèces), reste à payer 18 000. Chaque paiement garde sa date, son mode et sa référence."}, {"c": 4, "img": "img/08-fournisseurs-commandes.webp", "w": 1375, "h": 939, "t": "Le suivi des commandes", "x": "Toutes les commandes, triables et filtrables : fournisseur, statut, à payer avant, total, payé, reste. Les paiements en retard sont signalés en rouge."}, {"c": 5, "img": "img/25-point-de-caisse.webp", "w": 1375, "h": 939, "t": "Compter mode par mode", "x": "Le logiciel indique ce qui devrait être en caisse (espèces, MTN MoMo, Wave…). On saisit ce qu'on a réellement compté."}, {"c": 5, "img": "img/26-point-de-caisse-cloture.webp", "w": 1375, "h": 939, "t": "Les écarts sont enregistrés", "x": "Il manque 500 en espèces : l'écart est enregistré et le gérant le retrouve dans le rapport des points de caisse."}, {"c": 6, "img": "img/27-tableau-de-bord-evolution.webp", "w": 1375, "h": 939, "t": "Le tableau de bord", "x": "Ventes, marge, panier moyen, remises, retours, dettes des clients, et la courbe d'évolution jour par jour. Accessible au gérant et aux vendeurs qu'il autorise."}, {"c": 6, "img": "img/28-rapport-ventes-apercu.webp", "w": 1375, "h": 939, "t": "Rapport des ventes", "x": "Par jour, par caissier, par mode de paiement, par catégorie, articles les plus vendus et liste des factures. Bouton « Imprimer ou enregistrer en PDF »."}, {"c": 6, "img": "img/29-rapport-points-de-caisse-apercu.webp", "w": 1375, "h": 939, "t": "Rapport des points de caisse", "x": "Chaque clôture avec l'attendu, le compté et l'écart par mode de paiement."}, {"c": 6, "img": "img/30-rapport-stock-apercu.webp", "w": 1375, "h": 939, "t": "Rapport du stock", "x": "Pièces en stock par catégorie, valeur au prix de vente et au coût d'achat, détail de chaque article. Filtres par type, catégorie et état."}, {"c": 6, "img": "img/31-rapport-ruptures-apercu.webp", "w": 1375, "h": 939, "t": "Les ruptures", "x": "Le même rapport filtré sur « Ruptures seulement » : la liste à réapprovisionner, prête à imprimer."}, {"c": 6, "img": "img/32-rapport-fournisseurs-apercu.webp", "w": 1375, "h": 939, "t": "Rapport fournisseurs et achats", "x": "Par fournisseur, achats par catégorie, commandes, articles achetés, reste à payer et retards."}, {"c": 6, "img": "img/33-rapport-employes-apercu.webp", "w": 1375, "h": 939, "t": "Rapport des employés", "x": "Ventes, chiffre d'affaires, remises, annulations, connexions et actions de chaque employé sur la période."}, {"c": 6, "img": "img/34-rapport-clients-apercu.webp", "w": 1375, "h": 939, "t": "Rapport clients et fidélité", "x": "Achats, total dépensé, dernier achat, accord de fidélité et dettes de chaque client."}, {"c": 7, "img": "img/35-utilisateurs.webp", "w": 1375, "h": 939, "t": "Les comptes", "x": "Seuls le gérant et les administrateurs créent les comptes. Le tableau montre le rôle, le téléphone, les droits en plus, la date de création, la dernière connexion et le statut. Mots de passe chiffrés."}, {"c": 7, "img": "img/36-journal-des-actions.webp", "w": 1375, "h": 939, "t": "Le journal des actions", "x": "Qui a fait quoi et quand : connexions, ventes, annulations, retours, réceptions, paiements, changements de paramètres. Filtrable par personne, action et dates. Personne ne peut le modifier."}, {"c": 7, "img": "img/38-vendeuse-ouverture-caisse.webp", "w": 1375, "h": 939, "t": "Ce que voit une vendeuse", "x": "Pas de menu Utilisateurs, Journal, Fournisseurs ni Paramètres. Elle ouvre la caisse avec son fonds de caisse et vend."}, {"c": 7, "img": "img/40-vendeuse-autorisee-articles.webp", "w": 1375, "h": 939, "t": "Des droits en plus, si le gérant le veut", "x": "Par défaut une vendeuse ne crée pas d'articles. Le gérant peut l'autoriser à ajouter des articles et à recevoir la marchandise (sans voir les coûts d'achat)."}, {"c": 8, "img": "img/19-parametres-couleurs.webp", "w": 1375, "h": 939, "t": "Les couleurs de la boutique", "x": "Cinq thèmes prêts (dont Orange et noir) ou trois couleurs au choix. Le texte des boutons passe automatiquement en noir ou en blanc pour rester lisible."}, {"c": 8, "img": "img/20-caisse-theme-orange-noir.webp", "w": 1375, "h": 939, "t": "La caisse en orange et noir", "x": "Le même logiciel, aux couleurs de la boutique."}, {"c": 8, "img": "img/21-encaisser-theme-orange-noir.webp", "w": 1375, "h": 939, "t": "L'encaissement aux couleurs de la boutique", "x": "Toutes les fenêtres suivent le thème choisi."}, {"c": 8, "img": "img/39-vendeuse-mes-couleurs.webp", "w": 1375, "h": 939, "t": "Chacun ses couleurs", "x": "Chaque compte peut choisir ses propres couleurs (ici Vert forêt) : cela ne change que son écran."}, {"c": 8, "img": "img/37-parametres-pleine-largeur.webp", "w": 1375, "h": 939, "t": "Paramètres de la boutique", "x": "Nom, adresse, numéros, WhatsApp, e-mail, RCCM et compte contribuable (imprimés sur le ticket), devise (FCFA par défaut), taxe, largeur du ticket."}];
+const CHAPTERS = [{"t": "Vendre", "l": "La caisse : trouver l'article, encaisser, imprimer le ticket.", "n": 8}, {"t": "Clients et crédit", "l": "Fidélité facultative, ventes à crédit et mises de côté.", "n": 3}, {"t": "Factures et retours", "l": "Retrouver n'importe quelle vente en quelques secondes.", "n": 2}, {"t": "Articles et stock", "l": "Créer un article en quelques clics, recevoir la marchandise.", "n": 4}, {"t": "Fournisseurs et achats", "l": "Ce que vous avez commandé, payé, et ce qu'il reste à payer.", "n": 4}, {"t": "Point de caisse", "l": "Compter l'argent réel et voir les écarts.", "n": 2}, {"t": "Tableau de bord et rapports", "l": "Des chiffres réels, imprimables en PDF.", "n": 8}, {"t": "Comptes et contrôle", "l": "Chacun son compte, ses droits, et un journal de tout.", "n": 4}, {"t": "Personnaliser", "l": "Les couleurs de la boutique, et celles de chacun.", "n": 5}];
+(function () {
+  var i = 0, timer = null;
+  var $ = function (id) { return document.getElementById(id); };
+  var nav = $("chapters"), thumbs = $("thumbs");
+  var start = function (c) { var s = 0; for (var k = 0; k < c; k++) s += CHAPTERS[k].n; return s; };
+  CHAPTERS.forEach(function (c, k) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.innerHTML = '<span class="n">' + String(k + 1).padStart(2, "0") + '</span><span class="t"></span><span class="c">' + c.n + "</span>";
+    b.querySelector(".t").textContent = c.t;
+    b.title = c.l;
+    b.onclick = function () { stop(); go(start(k)); };
+    nav.appendChild(b);
+  });
+  function thumbsFor(c) {
+    thumbs.innerHTML = "";
+    STEPS.forEach(function (s, k) {
+      if (s.c !== c) return;
+      var b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("aria-label", s.t);
+      b.innerHTML = '<img loading="lazy" alt="">';
+      b.firstChild.src = s.img;
+      b.onclick = function () { stop(); go(k); };
+      thumbs.appendChild(b);
+    });
+  }
+  var shownChapter = -1;
+  function go(k) {
+    i = (k + STEPS.length) % STEPS.length;
+    var s = STEPS[i], c = CHAPTERS[s.c];
+    var img = $("img");
+    img.style.opacity = 0;
+    var next = new Image();
+    next.onload = function () { img.src = s.img; img.alt = s.t; img.style.opacity = 1; };
+    next.src = s.img;
+    $("shot").href = s.img;
+    $("count").innerHTML = "<b>" + c.t + "</b> · écran " + (i + 1) + " sur " + STEPS.length;
+    $("title").textContent = s.t;
+    $("text").textContent = s.x;
+    $("wintitle").textContent = "Caisse Boutique · " + c.t;
+    $("prog").style.width = ((i + 1) / STEPS.length) * 100 + "%";
+    if (s.c !== shownChapter) { thumbsFor(s.c); shownChapter = s.c; }
+    Array.prototype.forEach.call(nav.children, function (b, k2) { b.setAttribute("aria-current", String(k2 === s.c)); });
+    var first = start(s.c);
+    Array.prototype.forEach.call(thumbs.children, function (b, k2) { b.setAttribute("aria-current", String(first + k2 === i)); if (first + k2 === i && b.scrollIntoView) b.scrollIntoView({ block: "nearest", inline: "nearest" }); });
+    if (STEPS[i + 1]) { var pre = new Image(); pre.src = STEPS[i + 1].img; }
+    try { history.replaceState(null, "", "#ecran-" + (i + 1)); } catch (e) {}
+  }
+  function stop() { if (timer) { clearInterval(timer); timer = null; $("play").textContent = "▶"; $("play").setAttribute("aria-label", "Lecture automatique"); } }
+  function play() {
+    if (timer) return stop();
+    timer = setInterval(function () { go(i + 1); }, 7000);
+    $("play").textContent = "❚❚";
+    $("play").setAttribute("aria-label", "Pause");
+  }
+  $("prev").onclick = function () { stop(); go(i - 1); };
+  $("next").onclick = function () { stop(); go(i + 1); };
+  $("play").onclick = play;
+  document.addEventListener("keydown", function (e) {
+    if (e.target.closest && e.target.closest("input,textarea,select")) return;
+    if (e.key === "ArrowRight") { stop(); go(i + 1); }
+    else if (e.key === "ArrowLeft") { stop(); go(i - 1); }
+    else if (e.key === " " && e.target === document.body) { e.preventDefault(); play(); }
+  });
+  var m = /#ecran-(\d+)/.exec(location.hash);
+  go(m ? Math.min(STEPS.length, Math.max(1, +m[1])) - 1 : 0);
+})();
+</script>
+</body>
+</html>
